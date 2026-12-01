@@ -35,7 +35,7 @@ def mit_kadenz(txt):
 
 # ---------------------------------------------------------------- Wochen
 # (Woche, Datum, Pflicht-Rolleneinheiten, A (optional), B, Typ)  Typ: "" | "d" (Entlastung) | "t" (FTP-Test)
-# Dienstag: Spinning-Kurs; ab Woche 15 (8.2.) Rolle C. Donnerstag ab Woche 15 Schwimmen nach eigenem Programm (SWIM)
+# Dienstag: Spinning-Kurs; ab Woche 15 (8.2.) Rolle C. Donnerstag ab Woche 15 Rolle D (Berg), Montag frei
 # Rolle C (Dienstag, Intervalle statt Spinning) ab Woche 15
 C_TXT = {
     15: "60 min: 15' einfahren, 5×3' @ 215 W, <b>Pause 3' @ 110 W</b>, Rest Z2.",
@@ -49,34 +49,23 @@ C_TXT = {
     23: "65 min: 15' einfahren, 6×3' @ 220 W, <b>Pause 3' @ 110 W</b>, Rest Z2.",
     24: "50 min: 15' einfahren, 3×2' @ 215 W, <b>Pause 3' @ 110 W</b>, Rest Z2. Kurz vor dem Trainingslager.",
 }
-# Schwimmen (Kraul, wenn nicht anders genannt). ruhig = könntest lange so weiter, zügig = leicht außer Atem, schnell = deutlich außer Atem.
-# P = Pause am Beckenrand. Technik: Abschlagschwimmen und einarmig im Wechsel. Pull = mit Pullbuoy, schont die Beine fürs Rad.
-SWIM = {
-    15: (2200, ["300 ein, locker gemischt", "4×50 Technik, P 20\"", "6×200 ruhig und gleichmäßig, P 30\"", "4×50 Pull zügig, P 20\"", "300 aus, locker"]),
-    16: (2000, ["300 ein", "4×50 Technik, P 20\"", "10×100 ruhig, P 20\"", "200 Rücken oder Brust locker", "300 aus"]),
-    17: (2300, ["400 ein", "4×50 Technik, P 20\"", "3×400 ruhig und gleichmäßig, P 45\"", "4×50 schnell, P 40\"", "300 aus"]),
-    18: (2400, ["300 ein", "6×50 Technik, P 20\"", "Pyramide 100–200–300–400–300–200–100 zügig, P 20–40\" (je länger, desto mehr)", "200 aus"]),
-    19: (2200, ["300 ein", "4×50 Technik, P 20\"", "12×100 zügig, P 15\"", "4×50 Pull locker", "300 aus"]),
-    20: (2000, ["400 ein", "4×50 Technik, P 20\"", "4×200 ruhig, P 30\"", "4×50 Rücken locker", "400 aus"]),
-    21: (2500, ["400 ein", "4×50 Technik, P 20\"", "2×800 ruhig und gleichmäßig, P 60\"", "300 aus"]),
-    22: (2400, ["300 ein", "4×50 Technik, P 20\"", "5×300, die letzten 100 jeweils zügig, P 30\"", "4×50 Pull locker", "200 aus"]),
-    23: (2200, ["300 ein", "4×50 Technik, P 20\"", "1000 durchgehend ruhig", "4×100 Pull ruhig, P 20\"", "300 aus"]),
-    24: (2000, ["400 ein", "4×50 Technik, P 20\"", "8×100 ruhig, P 20\"", "4×50 Pull locker", "400 aus"]),
+# Rolle D (Donnerstag) ab Woche 15: Bergeinheit. Lange Blöcke im Bergtempo (Sweet Spot bis Schwelle) bei niedriger
+# Kadenz, wie die Anstiege im Rennen (92 km, 1.400 hm). Schwimmen gibt es ab 6.2. nicht mehr.
+D_TXT = {
+    15: "75 min: 15' einfahren, 3×8' @ 172 W bei 70 U/min, <b>Pause 4' @ 120 W</b>, Rest Z2. Bergtempo: so fährst du im Rennen die Anstiege.",
+    16: "60 min: 15' einfahren, 2×6' @ 170 W bei 70 U/min, <b>Pause 4' @ 120 W</b>, Rest Z2.",
+    17: "80 min: 15' einfahren, 3×10' @ 175 W bei 70 U/min, <b>Pause 5' @ 120 W</b>, Rest Z2.",
+    18: "85 min: 15' einfahren, 2×15' @ 175 W bei 70–75 U/min, <b>Pause 5' @ 120 W</b>, Rest Z2. Wie ein langer Anstieg.",
+    19: "90 min: 15' einfahren, 3×12' @ 178 W bei 70 U/min, <b>Pause 5' @ 120 W</b>, Rest Z2.",
+    20: "60 min: 15' einfahren, 2×8' @ 175 W bei 75 U/min, <b>Pause 4' @ 120 W</b>, Rest Z2.",
+    21: "90 min: 15' einfahren, 2×20' @ 175 W bei 75 U/min, <b>Pause 5' @ 120 W</b>, Rest Z2. Ein langer Anstieg am Stück.",
+    22: "90 min: 15' einfahren, Anstiegsserie 6×5' @ 185 W bei 75 U/min, <b>Pause 3' @ 125 W</b> (wie Abfahrt und Flachstück), Rest Z2. Wie im Rennen: ein Anstieg nach dem anderen.",
+    23: "80 min: 15' einfahren, 3×10' @ 180 W bei 75 U/min, die letzte Minute jedes Blocks @ 210 W (über die Kuppe drücken), <b>Pause 5' @ 120 W</b>, Rest Z2.",
+    24: "50 min: 15' einfahren, 3×4' @ 175 W bei 75 U/min, <b>Pause 3' @ 120 W</b>, Rest Z2. Kurz vor dem Trainingslager.",
 }
-for _w, (_m, _l) in SWIM.items():  # Summe prüfen
-    _s = 0
-    for x in _l:
-        m = re.match(r"(?:(\d+)×)?(\d+)", x)
-        if x.startswith("Pyramide"):
-            _s += 1600
-        elif m:
-            _s += int(m.group(1) or 1) * int(m.group(2))
-    assert _s == _m, (_w, _s, _m)
+MO_FREI = "Frei. Ab 8.2. fährst du dreimal pro Woche: Di Rolle C, Do Rolle D (Berg), Sa Rolle B."
 
 
-def swim_txt(n, sep="<br>"):
-    m, lines = SWIM[n]
-    return "<b>%s km</b>: " % ("%.1f" % (m / 1000)).replace(".", ",") + sep.join(lines) + "."
 DI = {2: "<b>Spinning · FTP-Test</b>: Stufentest, alle 4 min +25 W bis zur Erschöpfung",
       8: "Frei: kein Spinning. Mo 21.12. Intervalle im Gym (siehe links), Do 24.12. 45 min locker im Gym (optional), 25./26.12. frei",
       9: "Spinning. <b>So 3.1. Geburtstag: frei</b>, Kraft 2 entfällt"}
@@ -104,19 +93,19 @@ phases.append(('Phase 2: Aufbau (14.12. – 24.1.)', [
 phases.append(('Phase 3: Build (25.1. – 21.3.)', [
     (13, '25.1.', 1, '75 min Z2 (115–140 W) durchgehend, ruhig rollen. Optional; am Dienstag ist Spinning.', "90 min: 15' einfahren, 3×8' @ 180 W bei 60–70 U/min, <b>Pause 5' @ 120 W</b> (90 U/min), Rest Z2", ''),
     (14, '1.2.', 1, '75 min Z2 (115–140 W) durchgehend, ruhig rollen. Optional; am Dienstag ist Spinning.', "90 min: 15' einfahren, 2×20' @ 160 W, <b>Pause 5' @ 120 W</b>, Rest Z2", ''),
-    (15, '8.2.', 1, '75 min Z2 (115–140 W) durchgehend, ruhig rollen. Optional; am Dienstag kommt Rolle C.', "90 min: 15' einfahren, 3×10' @ 180 W bei 60–70 U/min, <b>Pause 5' @ 120 W</b> (90 U/min), Rest Z2", ''),
-    (16, '15.2.', 1, '45 min ganz locker, Z1–Z2 (100–130 W). Optional.', "75 min: 10' einfahren, 2×10' @ 188 W, <b>Pause 5' @ 120 W</b>, Rest Z2", 'd'),
-    (17, '22.2.', 1, '75 min Z2 (115–140 W) durchgehend, ruhig rollen. Optional; am Dienstag kommt Rolle C.', "90 min: 15' einfahren, 4×10' @ 183 W (Kadenz im Wechsel 65 / 90 U/min), <b>Pause 4' @ 120 W</b>, Rest Z2", ''),
-    (18, '1.3.', 1, '75 min Z2 (115–140 W) durchgehend, ruhig rollen. Optional; am Dienstag kommt Rolle C.', "90 min: 15' einfahren, 3×12' @ 183 W, <b>Pause 5' @ 120 W</b>, Rest Z2", ''),
-    (19, '8.3.', 1, '75 min Z2 (115–140 W) durchgehend, ruhig rollen. Optional; am Dienstag kommt Rolle C.', "90 min: 15' einfahren, 3×15' @ 175 W, <b>Pause 5' @ 120 W</b>, Rest Z2", ''),
-    (20, '15.3.', 1, '45 min ganz locker, Z1–Z2 (100–130 W). Optional.', "75 min: 10' einfahren, 2×10' @ 190 W, <b>Pause 5' @ 120 W</b>, Rest Z2", 'd'),
+    (15, '8.2.', 1, MO_FREI, "90 min: 15' einfahren, 3×10' @ 175 W, <b>Pause 5' @ 120 W</b>, Rest Z2. Die Bergarbeit mit niedriger Kadenz kommt jetzt am Donnerstag.", ''),
+    (16, '15.2.', 1, MO_FREI, "75 min: 10' einfahren, 2×10' @ 188 W, <b>Pause 5' @ 120 W</b>, Rest Z2", 'd'),
+    (17, '22.2.', 1, MO_FREI, "90 min: 15' einfahren, 4×10' @ 183 W (Kadenz im Wechsel 65 / 90 U/min), <b>Pause 4' @ 120 W</b>, Rest Z2", ''),
+    (18, '1.3.', 1, MO_FREI, "90 min: 15' einfahren, 3×12' @ 183 W, <b>Pause 5' @ 120 W</b>, Rest Z2", ''),
+    (19, '8.3.', 1, MO_FREI, "90 min: 15' einfahren, 3×15' @ 175 W, <b>Pause 5' @ 120 W</b>, Rest Z2", ''),
+    (20, '15.3.', 1, MO_FREI, "75 min: 10' einfahren, 2×10' @ 190 W, <b>Pause 5' @ 120 W</b>, Rest Z2", 'd'),
 ]))
 
 phases.append(('Phase 4: Rennspezifisch (22.3. – 25.4.)', [
-    (21, '22.3.', 1, '75 min Z2 (115–140 W) durchgehend, ruhig rollen. Optional; am Dienstag kommt Rolle C.', "2 h: Z2, im letzten Drittel 3×10' @ 174 W, <b>Pause 5' @ 120 W</b>", ''),
-    (22, '29.3.', 1, '75 min Z2 (115–140 W) durchgehend, ruhig rollen. Optional; am Dienstag kommt Rolle C.', "2 h (besser draußen): 20' Z2, 3×12' @ 183 W, <b>Pause 5' @ 120 W</b>, Rest Z2", ''),
-    (23, '5.4.', 1, '75 min Z2 (115–140 W) durchgehend, ruhig rollen. Optional; am Dienstag kommt Rolle C.', 'Ausfahrt draußen, ca. 2,5 h, möglichst mit Höhenmetern; Verpflegung 60–80 g KH/h', ''),
-    (24, '12.4.', 1, '45 min ganz locker, Z1–Z2 (100–130 W). Optional.', "75 min: 10' einfahren, 3×5' @ 193 W, <b>Pause 4' @ 120 W</b>, Rest Z2", 'd'),
+    (21, '22.3.', 1, MO_FREI, "2 h (bei gutem Wetter draußen und hügelig): Z2, im letzten Drittel 3×10' @ 174 W, <b>Pause 5' @ 120 W</b>", ''),
+    (22, '29.3.', 1, MO_FREI, "2 h (besser draußen und hügelig, die Blöcke dann an Anstiegen): 20' Z2, 3×12' @ 183 W, <b>Pause 5' @ 120 W</b>, Rest Z2", ''),
+    (23, '5.4.', 1, MO_FREI, 'Ausfahrt draußen, 2,5–3 h mit möglichst 1.000 hm oder mehr: Anstiege im Bergtempo 170–185 W, oben nicht abreißen lassen, bergab erholen. Verpflegung 60–80 g KH/h', ''),
+    (24, '12.4.', 1, MO_FREI, "75 min: 10' einfahren, 3×5' @ 193 W, <b>Pause 4' @ 120 W</b>, Rest Z2", 'd'),
     (25, '19.4.', 1, "<b>Trainingslager</b> So 18.4. – Fr 23.4.: Mo 110 km Z2, Di Ruhetag, Mi 2,5–3 h mit Anstiegen im Renntempo, Do bis 80 km Z2, Fr locker", "Rückreise oder frei, keine Rolle", ''),
 ]))
 
@@ -124,9 +113,9 @@ phases.append(('Phase 4: Rennspezifisch (22.3. – 25.4.)', [
 
 # ---------------------------------------------------------------- Z2-Dauer (ab Woche 3)
 # Progressive Steigerung um etwa 10 % pro Woche, jede 4. Woche Entlastung (rund 25–30 % kürzer).
-# Rolle höchstens 2 h; Rolle A (Montag, optional) bis 90 min. Danach wächst der Reiz über die Blöcke in B
+# Rolle höchstens 2 h; Rolle A (Montag, optional, bis Woche 14) bis 90 min. Danach wächst der Reiz über die Blöcke in B
 # und über längere Ausfahrten draußen.
-A_MIN = {3: 65, 5: 70, 6: 75, 7: 75, 9: 75, 10: 80, 11: 85, 13: 85, 14: 90, 15: 90, 17: 90, 18: 90, 19: 90, 21: 90, 22: 90, 23: 75}
+A_MIN = {3: 65, 5: 70, 6: 75, 7: 75, 9: 75, 10: 80, 11: 85, 13: 85, 14: 90}
 B_MIN = {3: 90, 5: 100, 6: 105, 7: 110, 9: 120, 10: 120, 11: 120, 12: 90, 13: 120, 14: 120, 15: 120, 16: 90,
          17: 120, 18: 120, 19: 120, 20: 90, 24: 80}
 

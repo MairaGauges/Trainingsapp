@@ -1,7 +1,7 @@
 # Eschborn-Frankfurt 2027: Trainings-Dashboard
 
-Persönliche Trainings-App für den Radmarathon am 1.5.2027 (92 km, ca. 1.300 hm):
-Wochenplan (Rolle B fest, Rolle A jede Woche optional), MyWhoosh-Workouts (.zwo), jede Einheit zum Abhaken,
+Persönliche Trainings-App für den Radmarathon am 1.5.2027 (92 km, ca. 1.400 hm):
+Wochenplan (bis 7.2. Rolle B fest und Rolle A optional, ab 8.2. drei Radeinheiten: Rolle C, Rolle D (Berg), Rolle B), MyWhoosh-Workouts (.zwo), jede Einheit zum Abhaken,
 Kraft- und Stabiplan (Stabi-Block nach Rolle B) mit Gewichten bzw. Zeiten, Garmin-Auswertung und Trainingsfortschritt (Fitness, Form, Leistung, Grundlagenausdauer).
 Läuft auf Vercel mit Supabase als Speicher, alternativ auf dem eigenen Rechner oder Raspberry Pi; installierbar als App auf dem Handy (PWA).
 

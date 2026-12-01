@@ -13,7 +13,7 @@ for fn in os.listdir(OUT):
     os.remove(os.path.join(OUT, fn))
 
 FTP = 193
-SOLO = 15  # ab Woche 15 (8.2.) gibt es kein Spinning und kein Schwimmen mehr: Di Rolle C, Do Schwimmen nach eigenem Programm
+SOLO = 15  # ab Woche 15 (8.2.) gibt es kein Spinning und kein Schwimmen mehr: Di Rolle C, Do Rolle D (Berg), Mo frei
 Z2 = 125
 START = datetime.date(2026, 11, 2)
 
@@ -144,6 +144,11 @@ def B(wk, title, slug, desc, steps, total):
     add(wk, "Sa", "B", slug, title, desc, steps, total, date_off=5)
 
 
+def D(wk, title, slug, desc, steps, total):
+    """Donnerstag ab W15: Bergeinheit, lange Blöcke im Bergtempo bei niedriger Kadenz."""
+    add(wk, "Do", "D", slug, title, desc, steps, total, date_off=3)
+
+
 def C(wk, title, slug, desc, steps, total):
     """Dienstag ab W15: Intervalle auf der Rolle statt Spinning (kurz und hart, VO2max)."""
     add(wk, "Di", "C", slug, title, desc, steps, total, date_off=1)
@@ -214,11 +219,10 @@ B(14, "90 min, 2x20' @ 160 W", "90min_2x20min_160W", "15' Einfahren, 2x20' @ 160
   [wu(15)] + reps(2, 1200, 160, 300, 120) + [FILL], 90)
 
 
-for wk in (14, 15, 17, 18, 21, 22, 23):
-    A(wk, 75)
-B(15, "90 min, 3x10' @ 180 W, 65 U/min", "90min_3x10min_180W_Kraft",
-  "15' Einfahren, 3x10' @ 180 W bei 65 U/min, Pause 5' @ 120 W bei 90 U/min, Rest Z2.",
-  [wu(15)] + reps(3, 600, 180, 300, 120, 65, 90) + [FILL], 90)
+A(14, 75)  # ab W15 ist Montag frei: drei Radeinheiten pro Woche (Di C, Do D, Sa B)
+B(15, "90 min, 3x10' @ 175 W", "90min_3x10min_175W",
+  "15' Einfahren, 3x10' @ 175 W, Pause 5' @ 120 W, Rest Z2.",
+  [wu(15)] + reps(3, 600, 175, 300, 120) + [FILL], 90)
 B(16, "75 min, 2x10' @ 188 W", "75min_2x10min_188W", "Entlastungswoche. 10' Einfahren, 2x10' @ 188 W, Pause 5' @ 120 W, Rest Z2.",
   [wu(10)] + reps(2, 600, 188, 300, 120) + [FILL], 75)
 B(17, "90 min, 4x10' @ 183 W, Kadenzwechsel", "90min_4x10min_183W_Kadenz",
@@ -226,7 +230,6 @@ B(17, "90 min, 4x10' @ 183 W, Kadenzwechsel", "90min_4x10min_183W_Kadenz",
   [wu(15)] + reps(4, 600, 183, 240, 120, [65, 90, 65, 90], None) + [FILL], 90)
 B(18, "90 min, 3x12' @ 183 W", "90min_3x12min_183W", "15' Einfahren, 3x12' @ 183 W, Pause 5' @ 120 W, Rest Z2.",
   [wu(15)] + reps(3, 720, 183, 300, 120) + [FILL], 90)
-A(19, 90)
 B(19, "90 min, 3x15' @ 175 W", "90min_3x15min_175W", "15' Einfahren, 3x15' @ 175 W (Sweet Spot), Pause 5' @ 120 W, Rest Z2.",
   [wu(15)] + reps(3, 900, 175, 300, 120) + [FILL], 90)
 B(20, "75 min, 2x10' @ 190 W", "75min_2x10min_190W", "Entlastungswoche. 10' Einfahren, 2x10' @ 190 W, Pause 5' @ 120 W, Rest Z2.",
@@ -241,7 +244,7 @@ B(22, "2 h Z2, 3x12' @ 183 W", "120min_3x12min_183W",
   [wu(10), z2(20)] + reps(3, 720, 183, 300, 120) + [FILL], 120)
 B(24, "75 min, 3x5' @ 193 W", "75min_3x5min_193W", "Entlastungswoche. 10' Einfahren, 3x5' @ 193 W, Pause 4' @ 120 W, Rest Z2.",
   [wu(10)] + reps(3, 300, 193, 240, 120) + [FILL], 75)
-# -------- Ab W15 (8.2.): kein Spinning, kein Schwimmen. Di Rolle C (Intervalle), Do Schwimmen
+# -------- Ab W15 (8.2.): kein Spinning, kein Schwimmen. Di Rolle C (Intervalle), Do Rolle D (Berg), Mo frei
 C(15, "60 min, 5x3' @ 215 W", "60min_5x3min_215W", "15' Einfahren, 5x3' @ 215 W, Pause 3' @ 110 W, Rest Z2, 5' Ausfahren.",
   [wu(15)] + reps(5, 180, 215, 180, 110) + [FILL, cd(5)], 60)
 C(16, "50 min, 3x3' @ 210 W", "50min_3x3min_210W", "Entlastungswoche. 15' Einfahren, 3x3' @ 210 W, Pause 3' @ 110 W, Rest Z2, 5' Ausfahren.",
@@ -265,10 +268,44 @@ C(23, "65 min, 6x3' @ 220 W", "65min_6x3min_220W", "15' Einfahren, 6x3' @ 220 W,
 C(24, "50 min, 3x2' @ 215 W", "50min_3x2min_215W", "Entlastungswoche vor dem Trainingslager. 15' Einfahren, 3x2' @ 215 W, Pause 3' @ 110 W, Rest Z2, 5' Ausfahren.",
   [wu(15)] + reps(3, 120, 215, 180, 110) + [FILL, cd(5)], 50)
 
+# -------- Ab W15: Donnerstag Rolle D (Berg). Bergtempo = Sweet Spot bis Schwelle bei 70-75 U/min
+D(15, "75 min, 3x8' @ 172 W, 70 U/min", "75min_3x8min_172W_Berg", "15' Einfahren, 3x8' @ 172 W bei 70 U/min, Pause 4' @ 120 W bei 90 U/min, Rest Z2, 5' Ausfahren. Bergtempo.",
+  [wu(15)] + reps(3, 480, 172, 240, 120, 70, 90) + [FILL, cd(5)], 75)
+D(16, "60 min, 2x6' @ 170 W, 70 U/min", "60min_2x6min_170W_Berg", "Entlastungswoche. 15' Einfahren, 2x6' @ 170 W bei 70 U/min, Pause 4' @ 120 W, Rest Z2, 5' Ausfahren.",
+  [wu(15)] + reps(2, 360, 170, 240, 120, 70, 90) + [FILL, cd(5)], 60)
+D(17, "80 min, 3x10' @ 175 W, 70 U/min", "80min_3x10min_175W_Berg", "15' Einfahren, 3x10' @ 175 W bei 70 U/min, Pause 5' @ 120 W, Rest Z2, 5' Ausfahren.",
+  [wu(15)] + reps(3, 600, 175, 300, 120, 70, 90) + [FILL, cd(5)], 80)
+D(18, "85 min, 2x15' @ 175 W, 70-75 U/min", "85min_2x15min_175W_Berg", "15' Einfahren, 2x15' @ 175 W bei 70-75 U/min, Pause 5' @ 120 W, Rest Z2, 5' Ausfahren. Wie ein langer Anstieg.",
+  [wu(15)] + reps(2, 900, 175, 300, 120, 72, 90) + [FILL, cd(5)], 85)
+D(19, "90 min, 3x12' @ 178 W, 70 U/min", "90min_3x12min_178W_Berg", "15' Einfahren, 3x12' @ 178 W bei 70 U/min, Pause 5' @ 120 W, Rest Z2, 5' Ausfahren.",
+  [wu(15)] + reps(3, 720, 178, 300, 120, 70, 90) + [FILL, cd(5)], 90)
+D(20, "60 min, 2x8' @ 175 W, 75 U/min", "60min_2x8min_175W_Berg", "Entlastungswoche. 15' Einfahren, 2x8' @ 175 W bei 75 U/min, Pause 4' @ 120 W, Rest Z2, 5' Ausfahren.",
+  [wu(15)] + reps(2, 480, 175, 240, 120, 75, 90) + [FILL, cd(5)], 60)
+D(21, "90 min, 2x20' @ 175 W, 75 U/min", "90min_2x20min_175W_Berg", "15' Einfahren, 2x20' @ 175 W bei 75 U/min, Pause 5' @ 120 W, Rest Z2, 5' Ausfahren. Ein langer Anstieg am Stueck.",
+  [wu(15)] + reps(2, 1200, 175, 300, 120, 75, 90) + [FILL, cd(5)], 90)
+D(22, "90 min, 6x5' @ 185 W, Anstiegsserie", "90min_6x5min_185W_Berg", "15' Einfahren, 6x5' @ 185 W bei 75 U/min, Pause 3' @ 125 W, Rest Z2, 5' Ausfahren. Ein Anstieg nach dem anderen, wie im Rennen.",
+  [wu(15)] + reps(6, 300, 185, 180, 125, 75, 90) + [FILL, cd(5)], 90)
+
+
+def kuppe(n, w, top, pause):
+    out = []
+    for i in range(n):
+        out.append(st(540, w, 75, f"Anstieg {i+1}/{n}: {w} W"))
+        out.append(st(60, top, 85, f"Kuppe {i+1}/{n}: {top} W, drueberdruecken"))
+        if i < n - 1:
+            out.append(st(pause * 60, 120, 90, f"Pause {pause} min locker, 120 W"))
+    return out
+
+
+D(23, "80 min, 3x10' @ 180 W mit Kuppe 210 W", "80min_3x10min_180W_Kuppe", "15' Einfahren, 3x10' @ 180 W bei 75 U/min, letzte Minute jedes Blocks @ 210 W, Pause 5' @ 120 W, Rest Z2, 5' Ausfahren.",
+  [wu(15)] + kuppe(3, 180, 210, 5) + [FILL, cd(5)], 80)
+D(24, "50 min, 3x4' @ 175 W, 75 U/min", "50min_3x4min_175W_Berg", "Entlastungswoche vor dem Trainingslager. 15' Einfahren, 3x4' @ 175 W bei 75 U/min, Pause 3' @ 120 W, Rest Z2, 5' Ausfahren.",
+  [wu(15)] + reps(3, 240, 175, 180, 120, 75, 90) + [FILL, cd(5)], 50)
+
 # W25: Trainingslager draussen (So 18.4. - Fr 23.4.), keine Rollen-Dateien
 
 # -------- Entlastungswochen: A ganz locker
-for wk in (4, 8, 12, 16, 20, 24):
+for wk in (4, 8, 12):
     AL(wk)
 
 # -------- Taper (Woche 26)
@@ -305,9 +342,10 @@ Hinweise
 - Pausen sind eigene Schritte mit Ziel-Watt (110 W nach A-Bloecken, 120 W in B).
 - In W23 gibt es keine B-Datei: dort steht eine Ausfahrt draussen im Plan.
 - In W25 gibt es keine Dateien: Trainingslager draussen (So 18.4. - Fr 23.4.).
-- Plan startet am Montag 2.11.2026. Jede Woche: B (Samstag) fest, A (Montag, Z2) optional, Freitag Ruhetag.
+- Plan startet am Montag 2.11.2026. Bis W14: B (Samstag) fest, A (Montag, Z2) optional, Freitag Ruhetag.
   In Entlastungswochen ist A eine lockere 45-min-Einheit. W26 ist die Rennwoche mit drei kurzen Taper-Dateien.
-- Ab W15 (8.2.) gibt es kein Spinning und kein Schwimmen mehr: Dienstag Rolle C (Intervalle), Donnerstag Schwimmen (Programm in der App).
+- Ab W15 (8.2.) gibt es kein Spinning und kein Schwimmen mehr: drei Radeinheiten, Dienstag Rolle C (Intervalle),
+  Donnerstag Rolle D (Berg: lange Bloecke im Bergtempo bei 70-75 U/min), Samstag Rolle B. Montag und Freitag frei.
 
 Katalog
 -------

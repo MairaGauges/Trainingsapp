@@ -52,19 +52,19 @@ def tbl(data, widths, extra=None, header=True):
     return t
 
 
-from plan_data import phases, C_TXT, SWIM, swim_txt, DI, mit_kadenz  # noqa: E402
+from plan_data import phases, C_TXT, D_TXT, DI, MO_FREI, mit_kadenz  # noqa: E402
 
 # ---------------------------------------------------------------- Story
 story = []
 story.append(P("Trainingsplan Eschborn-Frankfurt 2027", h1))
-story.append(P("Radmarathon-Jedermann 92 km, ca. 1300 hm · Rennen am 1. Mai 2027 · "
+story.append(P("Radmarathon-Jedermann 92 km, ca. 1400 hm · Rennen am 1. Mai 2027 · "
                "Rolle (MyWhoosh, Wahoo Kickr Core) · FTP 193 W", sub))
 
 story.append(P("Wochenstruktur", h2))
 week = [[P(x, hdr) for x in ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]],
         [P(x, small) for x in [
-            "Rolle <b>A</b> (Z2, optional)", "Spinning (Intervalle, 1 h); ab 8.2. Rolle <b>C</b> (Intervalle)",
-            "Kraft 1 (Beine, Ganzkörper)", "Schwimmen; ab 8.2. nach eigenem Programm (2–2,5 km)",
+            "Rolle <b>A</b> (Z2, optional); ab 8.2. frei", "Spinning (Intervalle, 1 h); ab 8.2. Rolle <b>C</b> (Intervalle)",
+            "Kraft 1 (Beine, Ganzkörper)", "Schwimmen; ab 8.2. Rolle <b>D</b> (Berg)",
             "frei / 15 min Mobility",
             "Rolle <b>B</b> (lang, Z2 mit Tempoblöcken), danach 15 min Stabi",
             "Kraft 2 (Oberkörper, Rumpf)"]]]
@@ -74,8 +74,9 @@ story.append(P("<b>Rhythmus:</b> Plan-Start ist Montag 2.11.2026, das Rennen am 
                "fällt in Woche 26. <b>Jede Woche</b> fährst du Spinning + Einheit <b>B</b> (Samstag). "
                "Einheit <b>A</b> (Montag, Z2) ist <b>optional</b>: fahr sie, wenn du dich frisch fühlst. "
                "Die Wochen 4, 8, 12, 16, 20 und 24 sind Entlastungswochen (B verkürzt, A nur "
-               "45 min ganz locker). <b>Ab 8.2. (Woche 15)</b> gibt es kein Spinning und kein Schwimmen mehr: "
-               "Dienstag Rolle <b>C</b> (Intervalle), Donnerstag Schwimmen nach eigenem Programm. "
+               "45 min ganz locker). <b>Ab 8.2. (Woche 15)</b> gibt es kein Spinning und kein Schwimmen mehr, dafür drei Radeinheiten: "
+               "Dienstag Rolle <b>C</b> (Intervalle), Donnerstag Rolle <b>D</b> (Berg: lange Blöcke im Bergtempo bei 70–75 U/min), "
+               "Samstag Rolle <b>B</b>; Montag frei. "
                "An Feiertagen in Bayern fallen Spinning und Schwimmen aus. Weihnachtswoche: Rad im Gym; "
                "frei am 25./26.12. und am 3.1. <b>Z2-Dauer:</b> ab Woche 3 etwa 10 % länger pro Woche, "
                "Rolle B bis 2 h (ab Woche 9), Rolle A bis 90 min; danach wächst der Reiz über die Blöcke und längere Ausfahrten draußen.", body))
@@ -111,7 +112,7 @@ def di(w, typ):
     if w in DI:
         return DI[w]
     if w in C_TXT:
-        return "<b>Rolle C</b>: " + mit_kadenz(C_TXT[w]) + "<br/><b>Do Schwimmen</b> %s km (Programm unter „Schwimmen ab Woche 15“)" % ("%.1f" % (SWIM[w][0] / 1000)).replace(".", ",")
+        return "<b>Rolle C</b>: " + mit_kadenz(C_TXT[w]) + "<br/><b>Do Rolle D (Berg)</b>: " + mit_kadenz(D_TXT[w])
     if w == 25:
         return "Ruhetag (Trainingslager)"
     return "Spinning (Kurs, 1 h)"
@@ -119,10 +120,10 @@ def di(w, typ):
 
 for title, rows in phases:
     block = [P(title, h2)]
-    data = [[P(x, hdr) for x in ["Wo.", "ab", "Mo: Einheit A (optional)", "Di: Spinning / Rolle C", "Sa: Einheit B"]]]
+    data = [[P(x, hdr) for x in ["Wo.", "ab", "Mo: Einheit A (optional)", "Di: Spinning / Rolle C, Do: Rolle D", "Sa: Einheit B"]]]
     extra = []
     for i, (w, d, n, a, b, typ) in enumerate(rows, start=1):
-        data.append([P(f"<b>{w}</b>", small), P(d, small), P(mit_kadenz(a) if w < 25 else a, small), P(di(w, typ), small), P(mit_kadenz(b) if w < 25 else b, small)])
+        data.append([P(f"<b>{w}</b>", small), P(d, small), P(mit_kadenz(a) if w < 25 and a != MO_FREI else a, small), P(di(w, typ), small), P(mit_kadenz(b) if w < 25 else b, small)])
         if typ == "d":
             extra.append(("BACKGROUND", (0, i), (-1, i), DELOAD))
         elif typ == "t":
@@ -145,12 +146,12 @@ story.append(KeepTogether([
         ]],
         [3*cm, 20*cm]),
     Spacer(1, 4),
-    P("Dienstag frei, Donnerstag optional 1–1,5 km locker schwimmen. Keine Beinkraft mehr, "
+    P("Dienstag und Donnerstag frei. Keine Beinkraft mehr, "
       "höchstens 15 min Core und Mobility.", body),
 ]))
 
 story.append(PageBreak())
-story.append(P("Kraft, Schwimmen und Hinweise", h2))
+story.append(P("Kraft und Hinweise", h2))
 kraft = [[P(x, hdr) for x in ["Phase", "Kraft 1 (Mi)", "Kraft 2 (So)"]]] + [
     [P(a, small), P(b, small), P(c, small)] for a, b, c in [
         ("1 (W1–6)", "Kniebeuge, Rumänisches Kreuzheben, Ausfallschritte, Hip Thrust: "
@@ -169,22 +170,19 @@ kraft = [[P(x, hdr) for x in ["Phase", "Kraft 1 (Mi)", "Kraft 2 (So)"]]] + [
 story.append(tbl(kraft, [3*cm, 11.5*cm, 11.5*cm]))
 story.append(Spacer(1, 6))
 story.append(P("In den Entlastungswochen: gleiche Gewichte, aber nur 2 statt 3–4 Sätze.", body))
-story.append(P("Schwimmen ab Woche 15 (Donnerstag)", h2))
-story.append(P("ruhig = du könntest lange so weiterschwimmen · zügig = leicht außer Atem · schnell = deutlich außer Atem. "
-               "P = Pause am Beckenrand. Technik: Abschlagschwimmen und einarmig im Wechsel. Pull = mit Pullbuoy, schont die Beine fürs Rad.", body))
-story.append(tbl([[P(x, hdr) for x in ["Woche", "Programm"]]] + [[P("W%d" % w, small), P(swim_txt(w, " · "), small)] for w in sorted(SWIM)],
-                 [3*cm, 23*cm]))
 story.append(P("Hinweise", h2))
 for t in [
     "<b>Flexibel tauschen:</b> Wird eine Woche zu voll, lass die optionale Einheit A weg. Verschiebe lieber die Entlastungswoche nach vorn, statt sie zu streichen.",
-    "<b>Draußen:</b> Ab März ersetzt eine Ausfahrt am Samstag möglichst die Rolle B. Vor dem "
-    "1.5. solltest du mindestens zwei Ausfahrten über 2,5 h geschafft haben.",
+    "<b>Draußen:</b> Ab März ersetzt eine hügelige Ausfahrt am Samstag möglichst die Rolle B. Vor dem "
+    "1.5. solltest du mindestens zwei Ausfahrten über 2,5 h mit je rund 1.000 hm geschafft haben.",
+    "<b>Höhenmeter:</b> Im Rennen entscheidet das Bergtempo. Anstiege gleichmäßig bei 170–185 W (Sweet Spot), nie lange über der Schwelle, "
+    "oben über die Kuppe weitertreten, bergab erholen und essen. Genau das übt Rolle D am Donnerstag.",
     "<b>Verpflegung:</b> Bei langen Einheiten ab Phase 3 schon 60–80 g Kohlenhydrate pro "
     "Stunde üben, damit der Magen im Rennen mitmacht.",
     "<b>Rolle:</b> Ventilator und Handtuch sind Pflicht, sonst sinkt die Leistung spürbar.",
     "<b>Stabi nach Rolle B:</b> ca. 15 min Rumpf und Hüfte direkt nach der Fahrt (z. B. Unterarmstütz, Seitstütz, Bird Dog, Glute Bridge, Rückenstrecker). Übungen in der App anpassbar.",
-    "<b>Müdigkeit:</b> Priorität haben Spinning (ab 8.2. Rolle C) und Einheit B. Zuerst Kraft 2 streichen, "
-    "dann Einheit A, dann Kraft 1 kürzen.",
+    "<b>Müdigkeit:</b> Priorität haben Spinning (ab 8.2. Rolle C und D) und Einheit B. Zuerst Kraft 2 streichen, "
+    "dann Einheit A (ab 8.2. Rolle C kürzen), dann Kraft 1 kürzen.",
 ]:
     story.append(P("• " + t, body))
 
