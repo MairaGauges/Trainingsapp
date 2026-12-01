@@ -132,18 +132,20 @@ for n in range(1, 27):
             S[i] = dict(type="frei", title="Ruhetag", detail=FEIERTAGE[d] + ": kein " + ("Spinning" if S[i]["type"] == "spin" else "Schwimmen") + ".", tag="frei")
     camp = False
     if n == 24:
-        S[6] = dict(type="camp", sport="rad", title="Trainingslager · Tag 1", detail="Anreise. 1,5–2 h locker, Rad und Sitzposition prüfen. Kraft 2 entfällt.", tag="locker", tss=70)
-        note = "Trainingslager ab Sonntag · " + note
+        S[5] = dict(type="camp", sport="rad", title="Anreise Trainingslager", detail="Keine Rolle B. Frei, oder nach der Anreise 30–60 min ganz locker ausrollen: Rad, Schaltung und Sitzposition prüfen.", tag="locker", tss=20, opt=True)
+        S[6] = dict(type="camp", sport="rad", title="Einrollen · 2 h", detail="2 h Z2 (115–140 W), Anstiege locker, höchstens 165 W. Beine an die Höhenmeter gewöhnen, Verpflegung schon mal mitnehmen. Kraft 2 entfällt.", tag="locker", tss=90)
+        S[4] = dict(type="frei", title="Ruhetag", detail="Frei. Packen, Rad checken: Ruhe vor dem Trainingslager.", tag="frei")
+        note = "Sa Anreise ins Trainingslager, So erster Radtag · Rolle C + Rolle D"
     if n == 25:
         camp = True
-        S[0] = dict(type="camp", sport="rad", title="Lange Fahrt · bis 110 km", detail="Fast alles Z2 (120–140 W), Anstiege gleichmäßig, nicht über 185 W. Generalprobe Verpflegung: ab der ersten halben Stunde 60–80 g Kohlenhydrate pro Stunde.", tag="lang", tss=220)
-        S[1] = dict(type="frei", title="Ruhetag", detail="Ruhetag nach der langen Fahrt. Wenn ihr doch fahrt: höchstens 1 h ganz locker.", tag="frei")
-        S[2] = dict(type="camp", sport="rad", title="Anstiege im Renntempo", detail="2,5–3 h: 2–3 Anstiege à 8–15 min @ 175–185 W, dazwischen und danach Z2. Letzte harte Fahrt vor dem Rennen.", tag="hart", tss=160)
-        S[3] = dict(type="camp", sport="rad", title="Mittellange Fahrt · bis 80 km", detail="Z2, Anstiege ruhig (höchstens 165 W). Kein Gruppenrennen.", tag="lang", tss=150)
+        S[0] = dict(type="camp", sport="rad", title="Anstiege im Renntempo", detail="2,5–3 h: 2–3 Anstiege à 8–15 min @ 175–185 W bei 70–80 U/min, oben über die Kuppe weitertreten, dazwischen und danach Z2.", tag="hart", tss=160)
+        S[1] = dict(type="camp", sport="rad", title="Lange Fahrt · bis 110 km", detail="Fast alles Z2 (120–140 W), Anstiege gleichmäßig, höchstens 170 W. Verpflegung üben: ab der ersten halben Stunde 60–80 g Kohlenhydrate pro Stunde. Dritter Tag am Stück: sind die Beine schwer, auf 80 km kürzen.", tag="lang", tss=220)
+        S[2] = dict(type="frei", title="Ruhetag", detail="Ruhetag nach drei Radtagen. Wenn ihr doch fahrt: höchstens 1 h ganz locker.", tag="frei")
+        S[3] = dict(type="camp", sport="rad", title="Generalprobe · ca. 90 km", detail="Ca. 90 km mit möglichst 1.000–1.400 hm, so wie das Rennen: Anstiege gleichmäßig @ 170–180 W, nie lange darüber, bergab erholen und essen. Verpflegung genau wie am Renntag (60–80 g Kohlenhydrate pro Stunde). Letzte lange Fahrt vor dem Rennen, kein Gruppenrennen.", tag="hart", tss=190)
         S[4] = dict(type="camp", sport="rad", title="Lockere Runde", detail="1–1,5 h locker, gern mit Kaffeepause. Ab heute nur noch locker bis zum Rennen.", tag="locker", tss=50)
         S[5] = dict(type="frei", title="Rückreise", detail="Frei. Wer mag: 30–45 min ganz locker.", tag="frei")
         S[6] = dict(type="frei", title="Erholung", detail="Frei. Kraft entfällt in dieser Woche.", tag="frei")
-        note = "Trainingslager So 18.4. – Fr 23.4. · Ruhepuls morgens 5–7 Schläge über normal: an dem Tag nur 1 h locker"
+        note = "Trainingslager: Rad So 18.4. – Fr 23.4., Mi frei · Ruhepuls morgens 5–7 Schläge über normal: an dem Tag nur 1 h locker"
     weeks.append(dict(n=n, start=start.isoformat(), phase=ph, phaseName=PHASE_NAMES[ph], kind=kind, note=note, camp=camp, sessions=S))
 
 data = dict(weeks=weeks, workouts=workouts, titles=titles, race="2027-05-01", ftp=193)
@@ -181,6 +183,6 @@ open(os.path.join(WEB, "config.js"), "w", encoding="utf-8").write("window.EF27_C
 print("Speicher:", "Supabase " + sb_url if cfg else "eigener Server")
 print("web/index.html:", len(app.encode()), "Bytes, Workouts:", len(workouts))
 for w in weeks:
-    miss = [i for i, s in enumerate(w["sessions"]) if s["type"] in ("A", "B") and not s.get("file") and not (w["n"] == 23 and i == 5)]
+    miss = [i for i, s in enumerate(w["sessions"]) if s["type"] in ("A", "B") and not s.get("file") and not (w["n"] == 23 and i == 5)]  # W24 Sa ist Anreise (camp)
     if miss:
         print("keine Datei:", w["n"], miss)

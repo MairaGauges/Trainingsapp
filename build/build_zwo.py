@@ -242,8 +242,7 @@ B(21, "2 h Z2, 3x10' @ 174 W am Ende", "120min_3x10min_174W",
 B(22, "2 h Z2, 3x12' @ 183 W", "120min_3x12min_183W",
   "10' Einfahren, 20' Z2, 3x12' @ 183 W, Pause 5' @ 120 W, Rest Z2. Besser draussen.",
   [wu(10), z2(20)] + reps(3, 720, 183, 300, 120) + [FILL], 120)
-B(24, "75 min, 3x5' @ 193 W", "75min_3x5min_193W", "Entlastungswoche. 10' Einfahren, 3x5' @ 193 W, Pause 4' @ 120 W, Rest Z2.",
-  [wu(10)] + reps(3, 300, 193, 240, 120) + [FILL], 75)
+# W24: Samstag 17.4. Anreise ins Trainingslager, keine Rolle B
 # -------- Ab W15 (8.2.): kein Spinning, kein Schwimmen. Di Rolle C (Intervalle), Do Rolle D (Berg), Mo frei
 C(15, "60 min, 5x3' @ 215 W", "60min_5x3min_215W", "15' Einfahren, 5x3' @ 215 W, Pause 3' @ 110 W, Rest Z2, 5' Ausfahren.",
   [wu(15)] + reps(5, 180, 215, 180, 110) + [FILL, cd(5)], 60)
@@ -302,7 +301,7 @@ D(23, "80 min, 3x10' @ 180 W mit Kuppe 210 W", "80min_3x10min_180W_Kuppe", "15' 
 D(24, "50 min, 3x4' @ 175 W, 75 U/min", "50min_3x4min_175W_Berg", "Entlastungswoche vor dem Trainingslager. 15' Einfahren, 3x4' @ 175 W bei 75 U/min, Pause 3' @ 120 W, Rest Z2, 5' Ausfahren.",
   [wu(15)] + reps(3, 240, 175, 180, 120, 75, 90) + [FILL, cd(5)], 50)
 
-# W25: Trainingslager draussen (So 18.4. - Fr 23.4.), keine Rollen-Dateien
+# W25: Trainingslager draussen (Anreise Sa 17.4., Rad So/Mo/Di/Do/Fr bis 23.4.), keine Rollen-Dateien
 
 # -------- Entlastungswochen: A ganz locker
 for wk in (4, 8, 12):
@@ -341,7 +340,7 @@ Import (Stand der Recherche, bitte mit einer Datei testen):
 Hinweise
 - Pausen sind eigene Schritte mit Ziel-Watt (110 W nach A-Bloecken, 120 W in B).
 - In W23 gibt es keine B-Datei: dort steht eine Ausfahrt draussen im Plan.
-- In W25 gibt es keine Dateien: Trainingslager draussen (So 18.4. - Fr 23.4.).
+- W24 hat keine B-Datei (Sa 17.4. Anreise), W25 keine Dateien: Trainingslager draussen (Rad So 18.4. - Fr 23.4., Mi frei).
 - Plan startet am Montag 2.11.2026. Bis W14: B (Samstag) fest, A (Montag, Z2) optional, Freitag Ruhetag.
   In Entlastungswochen ist A eine lockere 45-min-Einheit. W26 ist die Rennwoche mit drei kurzen Taper-Dateien.
 - Ab W15 (8.2.) gibt es kein Spinning und kein Schwimmen mehr: drei Radeinheiten, Dienstag Rolle C (Intervalle),

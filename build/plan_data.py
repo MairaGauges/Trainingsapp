@@ -105,8 +105,8 @@ phases.append(('Phase 4: Rennspezifisch (22.3. – 25.4.)', [
     (21, '22.3.', 1, MO_FREI, "2 h (bei gutem Wetter draußen und hügelig): Z2, im letzten Drittel 3×10' @ 174 W, <b>Pause 5' @ 120 W</b>", ''),
     (22, '29.3.', 1, MO_FREI, "2 h (besser draußen und hügelig, die Blöcke dann an Anstiegen): 20' Z2, 3×12' @ 183 W, <b>Pause 5' @ 120 W</b>, Rest Z2", ''),
     (23, '5.4.', 1, MO_FREI, 'Ausfahrt draußen, 2,5–3 h mit möglichst 1.000 hm oder mehr: Anstiege im Bergtempo 170–185 W, oben nicht abreißen lassen, bergab erholen. Verpflegung 60–80 g KH/h', ''),
-    (24, '12.4.', 1, MO_FREI, "75 min: 10' einfahren, 3×5' @ 193 W, <b>Pause 4' @ 120 W</b>, Rest Z2", 'd'),
-    (25, '19.4.', 1, "<b>Trainingslager</b> So 18.4. – Fr 23.4.: Mo 110 km Z2, Di Ruhetag, Mi 2,5–3 h mit Anstiegen im Renntempo, Do bis 80 km Z2, Fr locker", "Rückreise oder frei, keine Rolle", ''),
+    (24, '12.4.', 1, MO_FREI, "<b>Sa 17.4. Anreise ins Trainingslager</b>, keine Rolle B: frei oder 30–60 min ganz locker ausrollen. <b>So 18.4.</b> 2 h einrollen, Z2, Anstiege locker", 'd'),
+    (25, '19.4.', 1, "<b>Trainingslager</b> Sa 17.4. – Fr 23.4. (Rad So, Mo, Di, Do, Fr): Mo 2,5–3 h mit Anstiegen im Renntempo, Di bis 110 km Z2, Mi Ruhetag, Do Generalprobe ca. 90 km mit Höhenmetern, Fr locker", "Rückreise oder frei, keine Rolle", ''),
 ]))
 
 
@@ -117,7 +117,7 @@ phases.append(('Phase 4: Rennspezifisch (22.3. – 25.4.)', [
 # und über längere Ausfahrten draußen.
 A_MIN = {3: 65, 5: 70, 6: 75, 7: 75, 9: 75, 10: 80, 11: 85, 13: 85, 14: 90}
 B_MIN = {3: 90, 5: 100, 6: 105, 7: 110, 9: 120, 10: 120, 11: 120, 12: 90, 13: 120, 14: 120, 15: 120, 16: 90,
-         17: 120, 18: 120, 19: 120, 20: 90, 24: 80}
+         17: 120, 18: 120, 19: 120, 20: 90}
 
 
 def _dauer(txt, m):

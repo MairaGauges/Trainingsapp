@@ -2776,7 +2776,7 @@ function renderStrength() {
     return;
   }
   const chips = [];
-  if (w.sessions[6] && w.sessions[6].type === 'camp') chips.push('Kraft 2 entfällt: Sonntag ist Anreise ins Trainingslager');
+  if (w.sessions[6] && w.sessions[6].type === 'camp') chips.push('Kraft 2 entfällt: Sa Anreise, So erster Radtag im Trainingslager');
   if (w.kind === 'deload') chips.push('Entlastungswoche: gleiche Gewichte, nur 2 Sätze');
   if (w.phase === 4) chips.push('Phase 4: kurz halten, Kraft 2 ist optional');
   const dayOf = ps => typeof ps.day === 'number' ? ps.day : (ps.id === 's1' ? 2 : 6);
