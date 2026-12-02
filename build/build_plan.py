@@ -57,7 +57,7 @@ from plan_data import phases, C_TXT, D_TXT, DI, MO_FREI, mit_kadenz  # noqa: E40
 # ---------------------------------------------------------------- Story
 story = []
 story.append(P("Trainingsplan Eschborn-Frankfurt 2027", h1))
-story.append(P("Radmarathon-Jedermann 92 km, ca. 1400 hm · Rennen am 1. Mai 2027 · "
+story.append(P("Radmarathon-Jedermann 92 km, ca. 1.230 hm (Taunus Express, ein Hauptanstieg km 31–47) · Rennen am 1. Mai 2027 · "
                "Rolle (MyWhoosh, Wahoo Kickr Core) · FTP 193 W", sub))
 
 story.append(P("Wochenstruktur", h2))
@@ -175,8 +175,9 @@ for t in [
     "<b>Flexibel tauschen:</b> Wird eine Woche zu voll, lass die optionale Einheit A weg. Verschiebe lieber die Entlastungswoche nach vorn, statt sie zu streichen.",
     "<b>Draußen:</b> Ab März ersetzt eine hügelige Ausfahrt am Samstag möglichst die Rolle B. Vor dem "
     "1.5. solltest du mindestens zwei Ausfahrten über 2,5 h mit je rund 1.000 hm geschafft haben.",
-    "<b>Höhenmeter:</b> Im Rennen entscheidet das Bergtempo. Anstiege gleichmäßig bei 170–185 W (Sweet Spot), nie lange über der Schwelle, "
-    "oben über die Kuppe weitertreten, bergab erholen und essen. Genau das übt Rolle D am Donnerstag.",
+    "<b>Höhenmeter:</b> Im Rennen entscheidet der Hauptanstieg (km 31–47, 16 km, +630 hm, ab km 37 rund 5 %, ca. 60 min). "
+    "Ihn gleichmäßig bei 175–185 W fahren (Sweet Spot), nie lange über der Schwelle, oben weitertreten, bergab erholen und essen. "
+    "Rolle D am Donnerstag führt Schritt für Schritt auf genau diesen einen langen Anstieg hin (W22: 60 min am Stück).",
     "<b>Verpflegung:</b> Bei langen Einheiten ab Phase 3 schon 60–80 g Kohlenhydrate pro "
     "Stunde üben, damit der Magen im Rennen mitmacht.",
     "<b>Rolle:</b> Ventilator und Handtuch sind Pflicht, sonst sinkt die Leistung spürbar.",

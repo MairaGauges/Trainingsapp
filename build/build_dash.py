@@ -105,7 +105,7 @@ for n in range(1, 27):
         S[3] = dict(type="frei", title="Ruhetag", detail="Frei. Keine Beinkraft mehr in dieser Woche, höchstens 15 min Core und Mobility.", tag="frei")
         f, m = tp("Fr", "")
         S[4] = dict(type="B", sport="rad", title="Taper 3 · Aktivierung", slot="Taper Freitag", detail="30 min locker mit 2×1' @ 203 W, <b>Pause 2' @ 110 W</b>.", tag="kurz", file=f, min=m)
-        S[5] = dict(type="race", sport="rad", title="Rennen · Eschborn-Frankfurt", detail="92 km, ca. 1.400 Höhenmeter. Anstiege im Bergtempo (170–185 W), nicht über die Schwelle, oben weitertreten, bergab essen und trinken. Verpflegung: 60–80 g Kohlenhydrate pro Stunde.", tag="Renntag")
+        S[5] = dict(type="race", sport="rad", title="Rennen · Eschborn-Frankfurt", detail="Taunus Express: 92 km, ca. 1.230 Höhenmeter. Die ersten 30 km flach: in der Gruppe mitrollen, nicht ziehen. <b>Hauptanstieg km 31–47</b> (16 km, +630 hm, ab km 37 rund 5 %, ca. 60 min): gleichmäßig 175–185 W, nicht über die Schwelle, auch wenn andere vorbeifahren. Oben zügig, aber sicher abfahren, dann zwei kurze Gegenanstiege (km 52 und km 57–61) und zurück in einer Gruppe. Verpflegung: 60–80 g Kohlenhydrate pro Stunde, ab der ersten halben Stunde.", tag="Renntag")
         S[6] = dict(type="frei", title="Erholung", detail="Frei.", tag="frei")
         note = "Rennwoche"
     if n == 8:
@@ -141,7 +141,7 @@ for n in range(1, 27):
         S[0] = dict(type="camp", sport="rad", title="Anstiege im Renntempo", detail="2,5–3 h: 2–3 Anstiege à 8–15 min @ 175–185 W bei 70–80 U/min, oben über die Kuppe weitertreten, dazwischen und danach Z2.", tag="hart", tss=160)
         S[1] = dict(type="camp", sport="rad", title="Lange Fahrt · bis 110 km", detail="Fast alles Z2 (120–140 W), Anstiege gleichmäßig, höchstens 170 W. Verpflegung üben: ab der ersten halben Stunde 60–80 g Kohlenhydrate pro Stunde. Dritter Tag am Stück: sind die Beine schwer, auf 80 km kürzen.", tag="lang", tss=220)
         S[2] = dict(type="frei", title="Ruhetag", detail="Ruhetag nach drei Radtagen. Wenn ihr doch fahrt: höchstens 1 h ganz locker.", tag="frei")
-        S[3] = dict(type="camp", sport="rad", title="Generalprobe · ca. 90 km", detail="Ca. 90 km mit möglichst 1.000–1.400 hm, so wie das Rennen: Anstiege gleichmäßig @ 170–180 W, nie lange darüber, bergab erholen und essen. Verpflegung genau wie am Renntag (60–80 g Kohlenhydrate pro Stunde). Letzte lange Fahrt vor dem Rennen, kein Gruppenrennen.", tag="hart", tss=190)
+        S[3] = dict(type="camp", sport="rad", title="Generalprobe · ca. 90 km", detail="Ca. 90 km mit möglichst 1.000–1.300 hm, so wie das Rennen: erst flach einrollen, dann ein langer Anstieg von 45–60 min gleichmäßig @ 175–185 W (wie der Hauptanstieg km 31–47), danach kürzere Anstiege @ 175–180 W, nie lange darüber, bergab erholen und essen. Verpflegung genau wie am Renntag (60–80 g Kohlenhydrate pro Stunde). Letzte lange Fahrt vor dem Rennen, kein Gruppenrennen.", tag="hart", tss=190)
         S[4] = dict(type="camp", sport="rad", title="Lockere Runde", detail="1–1,5 h locker, gern mit Kaffeepause. Ab heute nur noch locker bis zum Rennen.", tag="locker", tss=50)
         S[5] = dict(type="frei", title="Rückreise", detail="Frei. Wer mag: 30–45 min ganz locker.", tag="frei")
         S[6] = dict(type="frei", title="Erholung", detail="Frei. Kraft entfällt in dieser Woche.", tag="frei")

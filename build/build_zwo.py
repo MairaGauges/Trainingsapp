@@ -267,39 +267,41 @@ C(23, "65 min, 6x3' @ 220 W", "65min_6x3min_220W", "15' Einfahren, 6x3' @ 220 W,
 C(24, "50 min, 3x2' @ 215 W", "50min_3x2min_215W", "Entlastungswoche vor dem Trainingslager. 15' Einfahren, 3x2' @ 215 W, Pause 3' @ 110 W, Rest Z2, 5' Ausfahren.",
   [wu(15)] + reps(3, 120, 215, 180, 110) + [FILL, cd(5)], 50)
 
-# -------- Ab W15: Donnerstag Rolle D (Berg). Bergtempo = Sweet Spot bis Schwelle bei 70-75 U/min
-D(15, "75 min, 3x8' @ 172 W, 70 U/min", "75min_3x8min_172W_Berg", "15' Einfahren, 3x8' @ 172 W bei 70 U/min, Pause 4' @ 120 W bei 90 U/min, Rest Z2, 5' Ausfahren. Bergtempo.",
-  [wu(15)] + reps(3, 480, 172, 240, 120, 70, 90) + [FILL, cd(5)], 75)
-D(16, "60 min, 2x6' @ 170 W, 70 U/min", "60min_2x6min_170W_Berg", "Entlastungswoche. 15' Einfahren, 2x6' @ 170 W bei 70 U/min, Pause 4' @ 120 W, Rest Z2, 5' Ausfahren.",
-  [wu(15)] + reps(2, 360, 170, 240, 120, 70, 90) + [FILL, cd(5)], 60)
-D(17, "80 min, 3x10' @ 175 W, 70 U/min", "80min_3x10min_175W_Berg", "15' Einfahren, 3x10' @ 175 W bei 70 U/min, Pause 5' @ 120 W, Rest Z2, 5' Ausfahren.",
-  [wu(15)] + reps(3, 600, 175, 300, 120, 70, 90) + [FILL, cd(5)], 80)
-D(18, "85 min, 2x15' @ 175 W, 70-75 U/min", "85min_2x15min_175W_Berg", "15' Einfahren, 2x15' @ 175 W bei 70-75 U/min, Pause 5' @ 120 W, Rest Z2, 5' Ausfahren. Wie ein langer Anstieg.",
-  [wu(15)] + reps(2, 900, 175, 300, 120, 72, 90) + [FILL, cd(5)], 85)
-D(19, "90 min, 3x12' @ 178 W, 70 U/min", "90min_3x12min_178W_Berg", "15' Einfahren, 3x12' @ 178 W bei 70 U/min, Pause 5' @ 120 W, Rest Z2, 5' Ausfahren.",
-  [wu(15)] + reps(3, 720, 178, 300, 120, 70, 90) + [FILL, cd(5)], 90)
-D(20, "60 min, 2x8' @ 175 W, 75 U/min", "60min_2x8min_175W_Berg", "Entlastungswoche. 15' Einfahren, 2x8' @ 175 W bei 75 U/min, Pause 4' @ 120 W, Rest Z2, 5' Ausfahren.",
-  [wu(15)] + reps(2, 480, 175, 240, 120, 75, 90) + [FILL, cd(5)], 60)
-D(21, "90 min, 2x20' @ 175 W, 75 U/min", "90min_2x20min_175W_Berg", "15' Einfahren, 2x20' @ 175 W bei 75 U/min, Pause 5' @ 120 W, Rest Z2, 5' Ausfahren. Ein langer Anstieg am Stueck.",
-  [wu(15)] + reps(2, 1200, 175, 300, 120, 75, 90) + [FILL, cd(5)], 90)
-D(22, "90 min, 6x5' @ 185 W, Anstiegsserie", "90min_6x5min_185W_Berg", "15' Einfahren, 6x5' @ 185 W bei 75 U/min, Pause 3' @ 125 W, Rest Z2, 5' Ausfahren. Ein Anstieg nach dem anderen, wie im Rennen.",
-  [wu(15)] + reps(6, 300, 185, 180, 125, 75, 90) + [FILL, cd(5)], 90)
+# -------- Ab W15: Donnerstag Rolle D (Berg). Hinführung auf den Hauptanstieg der Rennstrecke
+# (km 31-47, 16 km, +630 hm, ca. 60 min im Renntempo), Bergtempo 175-190 W bei 75 U/min
+def climb(parts, name="Anstieg"):
+    """Ein Anstieg am Stück aus mehreren Leistungsstufen: [(Minuten, Watt, Hinweis), ...]."""
+    return [st(m * 60, w, 75, f"{name}: {m} min {w} W" + (f", {msg}" if msg else "")) for m, w, msg in parts]
 
 
-def kuppe(n, w, top, pause):
-    out = []
-    for i in range(n):
-        out.append(st(540, w, 75, f"Anstieg {i+1}/{n}: {w} W"))
-        out.append(st(60, top, 85, f"Kuppe {i+1}/{n}: {top} W, drueberdruecken"))
-        if i < n - 1:
-            out.append(st(pause * 60, 120, 90, f"Pause {pause} min locker, 120 W"))
-    return out
+def easy(m, w=120, msg="locker"):
+    return st(m * 60, w, 90, f"Pause {m} min {msg}, {w} W")
 
 
-D(23, "80 min, 3x10' @ 180 W mit Kuppe 210 W", "80min_3x10min_180W_Kuppe", "15' Einfahren, 3x10' @ 180 W bei 75 U/min, letzte Minute jedes Blocks @ 210 W, Pause 5' @ 120 W, Rest Z2, 5' Ausfahren.",
-  [wu(15)] + kuppe(3, 180, 210, 5) + [FILL, cd(5)], 80)
-D(24, "50 min, 3x4' @ 175 W, 75 U/min", "50min_3x4min_175W_Berg", "Entlastungswoche vor dem Trainingslager. 15' Einfahren, 3x4' @ 175 W bei 75 U/min, Pause 3' @ 120 W, Rest Z2, 5' Ausfahren.",
-  [wu(15)] + reps(3, 240, 175, 180, 120, 75, 90) + [FILL, cd(5)], 50)
+D(15, "75 min, 3x10' @ 172 W, 70-75 U/min", "75min_3x10min_172W_Berg", "15' Einfahren, 3x10' @ 172 W bei 70-75 U/min, Pause 4' @ 120 W bei 90 U/min, Rest Z2, 5' Ausfahren. Bergtempo.",
+  [wu(15)] + reps(3, 600, 172, 240, 120, 72, 90) + [FILL, cd(5)], 75)
+D(16, "60 min, 2x10' @ 170 W, 75 U/min", "60min_2x10min_170W_Berg", "Entlastungswoche. 15' Einfahren, 2x10' @ 170 W bei 75 U/min, Pause 4' @ 120 W, Rest Z2, 5' Ausfahren.",
+  [wu(15)] + reps(2, 600, 170, 240, 120, 75, 90) + [FILL, cd(5)], 60)
+D(17, "80 min, 2x15' @ 175 W, 75 U/min", "80min_2x15min_175W_Berg", "15' Einfahren, 2x15' @ 175 W bei 75 U/min, Pause 5' @ 120 W, Rest Z2, 5' Ausfahren.",
+  [wu(15)] + reps(2, 900, 175, 300, 120, 75, 90) + [FILL, cd(5)], 80)
+D(18, "85 min, 2x20' @ 175 W, 75 U/min", "85min_2x20min_175W_Berg", "15' Einfahren, 2x20' @ 175 W bei 75 U/min, Pause 5' @ 120 W, Rest Z2, 5' Ausfahren. Der Hauptanstieg in zwei Haelften.",
+  [wu(15)] + reps(2, 1200, 175, 300, 120, 75, 90) + [FILL, cd(5)], 85)
+D(19, "90 min, 30' @ 175 W + 12' @ 180 W", "90min_30min_175W_Berg", "15' Einfahren, 30' @ 175 W am Stueck bei 75 U/min, Pause 8' @ 120 W, 12' @ 180 W, Rest Z2, 5' Ausfahren.",
+  [wu(15)] + climb([(30, 175, "")]) + [easy(8)] + climb([(12, 180, "")], "Gegenanstieg") + [FILL, cd(5)], 90)
+D(20, "60 min, 20' @ 175 W am Stueck", "60min_20min_175W_Berg", "Entlastungswoche. 15' Einfahren, 20' @ 175 W am Stueck bei 75 U/min, Rest Z2, 5' Ausfahren.",
+  [wu(15)] + climb([(20, 175, "")]) + [FILL, cd(5)], 60)
+D(21, "95 min, Anstieg 40' (175/185 W) + 10' @ 180 W", "95min_40min_Anstieg_Berg",
+  "15' Einfahren, Anstieg 40' am Stueck: 25' @ 175 W, dann 15' @ 185 W (ab km 37 wird es steiler), Pause 8' @ 125 W (Abfahrt), 10' @ 180 W (Gegenanstieg), Rest Z2, 5' Ausfahren.",
+  [wu(15)] + climb([(25, 175, ""), (15, 185, "jetzt wird es steiler")]) + [easy(8, 125, "Abfahrt")]
+  + climb([(10, 180, "")], "Gegenanstieg") + [FILL, cd(5)], 95)
+D(22, "105 min, Hauptanstieg 60' (175/183/190 W)", "105min_60min_Hauptanstieg_Berg",
+  "15' Einfahren, Hauptanstieg 60' am Stueck: 25' @ 175 W, 25' @ 183 W, 10' @ 190 W (Schlussrampe), Pause 10' @ 125 W (Abfahrt), 8' @ 180 W (Gegenanstieg), Rest Z2, 5' Ausfahren. Genau so lang wie im Rennen.",
+  [wu(15)] + climb([(25, 175, "gleichmaessig"), (25, 183, "ab km 37 steiler"), (10, 190, "Schlussrampe")], "Hauptanstieg")
+  + [easy(10, 125, "Abfahrt")] + climb([(8, 180, "")], "Gegenanstieg") + [FILL, cd(5)], 105)
+D(23, "85 min, 45' @ 180 W am Stueck", "85min_45min_180W_Berg", "15' Einfahren, 45' @ 180 W am Stueck bei 75 U/min, die letzten 5' @ 190 W, Rest Z2, 5' Ausfahren.",
+  [wu(15)] + climb([(40, 180, ""), (5, 190, "oben steiler")]) + [FILL, cd(5)], 85)
+D(24, "50 min, 2x8' @ 175 W, 75 U/min", "50min_2x8min_175W_Berg", "Entlastungswoche vor dem Trainingslager. 15' Einfahren, 2x8' @ 175 W bei 75 U/min, Pause 4' @ 120 W, Rest Z2, 5' Ausfahren.",
+  [wu(15)] + reps(2, 480, 175, 240, 120, 75, 90) + [FILL, cd(5)], 50)
 
 # W25: Trainingslager draussen (Anreise Sa 17.4., Rad So/Mo/Di/Do/Fr bis 23.4.), keine Rollen-Dateien
 

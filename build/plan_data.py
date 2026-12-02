@@ -49,19 +49,22 @@ C_TXT = {
     23: "65 min: 15' einfahren, 6×3' @ 220 W, <b>Pause 3' @ 110 W</b>, Rest Z2.",
     24: "50 min: 15' einfahren, 3×2' @ 215 W, <b>Pause 3' @ 110 W</b>, Rest Z2. Kurz vor dem Trainingslager.",
 }
-# Rolle D (Donnerstag) ab Woche 15: Bergeinheit. Lange Blöcke im Bergtempo (Sweet Spot bis Schwelle) bei niedriger
-# Kadenz, wie die Anstiege im Rennen (92 km, 1.400 hm). Schwimmen gibt es ab 6.2. nicht mehr.
+# Rolle D (Donnerstag) ab Woche 15: Bergeinheit. Das Rennen (Taunus Express, 92 km, ca. 1.230 hm laut Komoot) hat
+# EINEN Hauptanstieg: km 31–47,5, 16 km, +630 hm, ab km 37 rund 5 %, oben kurz 6 %, im Renntempo ca. 60 min.
+# Danach nur zwei kurze Gegenanstiege (km 52–54 +50 hm, km 57–61 +120 hm). Rolle D führt deshalb auf einen langen
+# Block von 60 min bei 175–190 W hin (die zweite Hälfte etwas härter, weil es oben steiler wird).
+# Schwimmen gibt es ab 6.2. nicht mehr.
 D_TXT = {
-    15: "75 min: 15' einfahren, 3×8' @ 172 W bei 70 U/min, <b>Pause 4' @ 120 W</b>, Rest Z2. Bergtempo: so fährst du im Rennen die Anstiege.",
-    16: "60 min: 15' einfahren, 2×6' @ 170 W bei 70 U/min, <b>Pause 4' @ 120 W</b>, Rest Z2.",
-    17: "80 min: 15' einfahren, 3×10' @ 175 W bei 70 U/min, <b>Pause 5' @ 120 W</b>, Rest Z2.",
-    18: "85 min: 15' einfahren, 2×15' @ 175 W bei 70–75 U/min, <b>Pause 5' @ 120 W</b>, Rest Z2. Wie ein langer Anstieg.",
-    19: "90 min: 15' einfahren, 3×12' @ 178 W bei 70 U/min, <b>Pause 5' @ 120 W</b>, Rest Z2.",
-    20: "60 min: 15' einfahren, 2×8' @ 175 W bei 75 U/min, <b>Pause 4' @ 120 W</b>, Rest Z2.",
-    21: "90 min: 15' einfahren, 2×20' @ 175 W bei 75 U/min, <b>Pause 5' @ 120 W</b>, Rest Z2. Ein langer Anstieg am Stück.",
-    22: "90 min: 15' einfahren, Anstiegsserie 6×5' @ 185 W bei 75 U/min, <b>Pause 3' @ 125 W</b> (wie Abfahrt und Flachstück), Rest Z2. Wie im Rennen: ein Anstieg nach dem anderen.",
-    23: "80 min: 15' einfahren, 3×10' @ 180 W bei 75 U/min, die letzte Minute jedes Blocks @ 210 W (über die Kuppe drücken), <b>Pause 5' @ 120 W</b>, Rest Z2.",
-    24: "50 min: 15' einfahren, 3×4' @ 175 W bei 75 U/min, <b>Pause 3' @ 120 W</b>, Rest Z2. Kurz vor dem Trainingslager.",
+    15: "75 min: 15' einfahren, 3×10' @ 172 W bei 70–75 U/min, <b>Pause 4' @ 120 W</b>, Rest Z2. Bergtempo: so fährst du im Rennen den Hauptanstieg.",
+    16: "60 min: 15' einfahren, 2×10' @ 170 W bei 75 U/min, <b>Pause 4' @ 120 W</b>, Rest Z2.",
+    17: "80 min: 15' einfahren, 2×15' @ 175 W bei 75 U/min, <b>Pause 5' @ 120 W</b>, Rest Z2.",
+    18: "85 min: 15' einfahren, 2×20' @ 175 W bei 75 U/min, <b>Pause 5' @ 120 W</b>, Rest Z2. Der Hauptanstieg in zwei Hälften.",
+    19: "90 min: 15' einfahren, 30' @ 175 W am Stück bei 75 U/min, <b>Pause 8' @ 120 W</b>, 12' @ 180 W, Rest Z2.",
+    20: "60 min: 15' einfahren, 20' @ 175 W am Stück bei 75 U/min, Rest Z2.",
+    21: "95 min: 15' einfahren, <b>Anstieg 40' am Stück</b>: 25' @ 175 W, dann 15' @ 185 W (ab km 37 wird es steiler), <b>Pause 8' @ 125 W</b> (Abfahrt), 10' @ 180 W (Gegenanstieg), Rest Z2.",
+    22: "105 min: 15' einfahren, <b>Hauptanstieg 60' am Stück</b>: 25' @ 175 W, 25' @ 183 W, 10' @ 190 W (Schlussrampe), <b>Pause 10' @ 125 W</b> (Abfahrt), 8' @ 180 W (Gegenanstieg), Rest Z2. Genau so lang wie im Rennen.",
+    23: "85 min: 15' einfahren, 45' @ 180 W am Stück bei 75 U/min, die letzten 5' @ 190 W, Rest Z2.",
+    24: "50 min: 15' einfahren, 2×8' @ 175 W bei 75 U/min, <b>Pause 4' @ 120 W</b>, Rest Z2. Kurz vor dem Trainingslager.",
 }
 MO_FREI = "Frei. Ab 8.2. fährst du dreimal pro Woche: Di Rolle C, Do Rolle D (Berg), Sa Rolle B."
 
@@ -97,16 +100,16 @@ phases.append(('Phase 3: Build (25.1. – 21.3.)', [
     (16, '15.2.', 1, MO_FREI, "75 min: 10' einfahren, 2×10' @ 188 W, <b>Pause 5' @ 120 W</b>, Rest Z2", 'd'),
     (17, '22.2.', 1, MO_FREI, "90 min: 15' einfahren, 4×10' @ 183 W (Kadenz im Wechsel 65 / 90 U/min), <b>Pause 4' @ 120 W</b>, Rest Z2", ''),
     (18, '1.3.', 1, MO_FREI, "90 min: 15' einfahren, 3×12' @ 183 W, <b>Pause 5' @ 120 W</b>, Rest Z2", ''),
-    (19, '8.3.', 1, MO_FREI, "90 min: 15' einfahren, 3×15' @ 175 W, <b>Pause 5' @ 120 W</b>, Rest Z2", ''),
+    (19, '8.3.', 1, MO_FREI, "90 min: 15' einfahren, 3×15' @ 175 W, <b>Pause 5' @ 120 W</b>, Rest Z2. Bei gutem Wetter lieber 2–2,5 h draußen mit einem längeren Anstieg (die Blöcke dann bergauf)", ''),
     (20, '15.3.', 1, MO_FREI, "75 min: 10' einfahren, 2×10' @ 190 W, <b>Pause 5' @ 120 W</b>, Rest Z2", 'd'),
 ]))
 
 phases.append(('Phase 4: Rennspezifisch (22.3. – 25.4.)', [
     (21, '22.3.', 1, MO_FREI, "2 h (bei gutem Wetter draußen und hügelig): Z2, im letzten Drittel 3×10' @ 174 W, <b>Pause 5' @ 120 W</b>", ''),
     (22, '29.3.', 1, MO_FREI, "2 h (besser draußen und hügelig, die Blöcke dann an Anstiegen): 20' Z2, 3×12' @ 183 W, <b>Pause 5' @ 120 W</b>, Rest Z2", ''),
-    (23, '5.4.', 1, MO_FREI, 'Ausfahrt draußen, 2,5–3 h mit möglichst 1.000 hm oder mehr: Anstiege im Bergtempo 170–185 W, oben nicht abreißen lassen, bergab erholen. Verpflegung 60–80 g KH/h', ''),
+    (23, '5.4.', 1, MO_FREI, 'Ausfahrt draußen, 2,5–3 h mit möglichst 1.000 hm, am besten über den Hauptanstieg der Rennstrecke (km 31–47, 16 km, +630 hm): erst 30 km flach einrollen, den Anstieg gleichmäßig 175–185 W, oben nicht abreißen lassen, bergab erholen. Verpflegung 60–80 g KH/h', ''),
     (24, '12.4.', 1, MO_FREI, "<b>Sa 17.4. Anreise ins Trainingslager</b>, keine Rolle B: frei oder 30–60 min ganz locker ausrollen. <b>So 18.4.</b> 2 h einrollen, Z2, Anstiege locker", 'd'),
-    (25, '19.4.', 1, "<b>Trainingslager</b> Sa 17.4. – Fr 23.4. (Rad So, Mo, Di, Do, Fr): Mo 2,5–3 h mit Anstiegen im Renntempo, Di bis 110 km Z2, Mi Ruhetag, Do Generalprobe ca. 90 km mit Höhenmetern, Fr locker", "Rückreise oder frei, keine Rolle", ''),
+    (25, '19.4.', 1, "<b>Trainingslager</b> Sa 17.4. – Fr 23.4. (Rad So, Mo, Di, Do, Fr): Mo 2,5–3 h mit Anstiegen im Renntempo, Di bis 110 km Z2, Mi Ruhetag, Do Generalprobe ca. 90 km mit einem langen Anstieg (45–60 min @ 175–185 W) wie im Rennen, Fr locker", "Rückreise oder frei, keine Rolle", ''),
 ]))
 
 

@@ -1,6 +1,6 @@
 # Eschborn-Frankfurt 2027: Trainings-Dashboard
 
-Persönliche Trainings-App für den Radmarathon am 1.5.2027 (92 km, ca. 1.400 hm):
+Persönliche Trainings-App für den Radmarathon am 1.5.2027 (Taunus Express, 92 km, ca. 1.230 hm, ein Hauptanstieg km 31–47):
 Wochenplan (bis 7.2. Rolle B fest und Rolle A optional, ab 8.2. drei Radeinheiten: Rolle C, Rolle D (Berg), Rolle B), MyWhoosh-Workouts (.zwo), jede Einheit zum Abhaken,
 Kraft- und Stabiplan (Stabi-Block nach Rolle B) mit Gewichten bzw. Zeiten, Garmin-Auswertung und Trainingsfortschritt (Fitness, Form, Leistung, Grundlagenausdauer).
 Läuft auf Vercel mit Supabase als Speicher, alternativ auf dem eigenen Rechner oder Raspberry Pi; installierbar als App auf dem Handy (PWA).
