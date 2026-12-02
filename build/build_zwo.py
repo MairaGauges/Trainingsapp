@@ -4,7 +4,7 @@ from xml.sax.saxutils import quoteattr, escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from plan_data import mit_kadenz, A_MIN, B_MIN  # noqa: E402
+from plan_data import mit_kadenz, A_MIN, B_MIN, HOL_DI  # noqa: E402
 import re  # noqa: E402
 BASE = os.path.join(HERE, "..", "dist")
 OUT = os.path.join(BASE, "zwo")
@@ -115,7 +115,7 @@ def add(wk, day, sess, slug, title, desc, steps, total_min=None, date_off=0):
 def A(wk, m):
     """Optionale A-Einheit am Montag: Z2 durchgehend (vor den Intervallen am Dienstag, daher keine Intervalle)."""
     m = A_MIN.get(wk, m)
-    tue = "am Dienstag ist Spinning" if wk < SOLO else "am Dienstag kommt Rolle C mit Intervallen"
+    tue = "am Dienstag ist Spinning" if wk < SOLO and wk not in HOL_DI else "am Dienstag kommen Intervalle auf der Rolle"
     add(wk, "Mo", "A", f"{m}min_Z2", f"{m} min Z2",
         f"Optional. 10' Einfahren, {m - 15}' Z2 um {Z2} W (115-140 W), 5' Ausfahren. Ruhig rollen, {tue}.",
         [wu(10), FILL, cd(5, 120, 100)], m)
@@ -203,6 +203,16 @@ for wk in (9, 10, 11):
     A(wk, 70)
 B(9, "90 min Z2, 3x5' @ 154 W", "90min_3x5min_154W", "10' Einfahren, 20' Z2, 3x5' @ 154 W, Pause 5' @ 120 W, Rest Z2.",
   [wu(10), z2(20)] + reps(3, 300, 154, 300, 120) + [FILL], 90)
+# 24.12.-6.1.: kein Spinning und kein Schwimmen -> Di Intervalle auf der Rolle, Do 31.12. locker (optional)
+add(9, "Di", "C", "60min_4x4min_210W", "60 min, 4x4' @ 210 W (statt Spinning)",
+    "Statt Spinning. 15' Einfahren, 4x4' @ 210 W, Pause 4' @ 110 W, Rest Z2, 5' Ausfahren.",
+    [wu(15)] + reps(4, 240, 210, 240, 110) + [FILL, cd(5)], 60, 1)
+add(9, "Do", "D", "45min_locker", "45 min locker (statt Schwimmen)",
+    "Statt Schwimmen, optional. 45 min ganz locker, Z1-Z2 (100-130 W).",
+    [wu(10, 100, 120), st(30 * 60, 115, None, "Ganz locker"), cd(5, 110, 100)], 45, 3)
+add(10, "Di", "C", "65min_3x6min_200W", "65 min, 3x6' @ 200 W (statt Spinning)",
+    "Statt Spinning. 15' Einfahren, 3x6' @ 200 W, Pause 4' @ 110 W, Rest Z2, 5' Ausfahren.",
+    [wu(15)] + reps(3, 360, 200, 240, 110) + [FILL, cd(5)], 65, 1)
 B(10, "90 min, 2x15' @ 159 W", "90min_2x15min_159W", "15' Einfahren, 2x15' @ 159 W, Pause 5' @ 120 W, Rest Z2.",
   [wu(15)] + reps(2, 900, 159, 300, 120) + [FILL], 90)
 B(11, "90 min Z2, 3x6' @ 157 W", "90min_3x6min_157W", "10' Einfahren, 20' Z2, 3x6' @ 157 W, Pause 5' @ 120 W, Rest Z2.",

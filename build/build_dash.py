@@ -8,7 +8,7 @@ ZWO = os.path.join(ROOT, "dist", "zwo")
 DIST = os.path.join(ROOT, "dist")
 WEB = os.path.join(ROOT, "web")
 sys.path.insert(0, HERE)
-from plan_data import phases, C_TXT, D_TXT, mit_kadenz  # noqa: E402
+from plan_data import phases, C_TXT, D_TXT, HOL_DI, HOL_DO, mit_kadenz  # noqa: E402
 
 rows = {}
 for _title, ph_rows in phases:
@@ -56,7 +56,7 @@ SOLO = 15  # ab 8.2.2027 (Woche 15) kein Spinning und kein Schwimmen mehr
 FEIERTAGE = {date(2026, 12, 25): "1. Weihnachtstag", date(2026, 12, 26): "2. Weihnachtstag", date(2027, 1, 1): "Neujahr",
              date(2027, 1, 6): "Heilige Drei Könige", date(2027, 3, 26): "Karfreitag", date(2027, 3, 29): "Ostermontag",
              date(2027, 5, 1): "Tag der Arbeit"}
-FREI = {date(2027, 1, 3): "Geburtstag"}  # keine Einheit an diesen Tagen
+FREI = {date(2027, 1, 1): "Neujahr", date(2027, 1, 3): "Geburtstag"}  # keine Einheit an diesen Tagen
 TEST = set()  # keine weiteren FTP-Tests: die App schätzt die FTP aus den Fahrten
 
 weeks = []
@@ -119,17 +119,28 @@ for n in range(1, 27):
         S[4] = dict(type="frei", title="Weihnachten", detail="Frei.", tag="frei")
         S[5] = dict(type="frei", title="Weihnachten", detail="Frei.", tag="frei")
         note = "Weihnachten: Rad im Gym, kein Spinning und Schwimmen, 25. und 26.12. frei"
+    if n in HOL_DI:
+        # 24.12. – 6.1.: kein Spinning und kein Schwimmen, stattdessen Rolle
+        S[1] = dict(type="B", sport="rad", title="Rolle · Intervalle", slot="Rolle statt Spinning", detail=HOL_DI[n], tag="hart",
+                    file=files.get("C"), min=mins.get(files.get("C")))
+        if n in HOL_DO:
+            S[3] = dict(type="B", sport="rad", title="Rolle · locker", slot="Rolle statt Schwimmen", detail=HOL_DO[n], tag="locker", opt=True,
+                        file=files.get("D"), min=mins.get(files.get("D")))
+        note = "Kein Spinning und Schwimmen bis 6.1.: Di Intervalle auf der Rolle" + (", Do locker" if n in HOL_DO else "") + " · Rolle B · Rolle A optional"
     for s in S:  # Kadenz-Empfehlung zu jeder Rolleneinheit (auch Gym-Rad und Taper)
         if s["type"] in ("A", "B"):
             s["detail"] = mit_kadenz(s["detail"])
+    frei_notes = []
     for i in range(7):
         d = start + timedelta(days=i)
         if d in FREI:
             gone = S[i]["title"] if S[i]["type"] != "frei" else ""
             S[i] = dict(type="frei", title=FREI[d], detail="Kein Training." + (" " + gone + " entfällt." if gone else ""), tag="frei")
-            note = "%s %d.%d. %s, kein Training · " % (["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"][i], d.day, d.month, FREI[d]) + note
+            frei_notes.append("%s %d.%d. %s, kein Training" % (["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"][i], d.day, d.month, FREI[d]))
         elif d in FEIERTAGE and S[i]["type"] in ("spin", "swim"):
             S[i] = dict(type="frei", title="Ruhetag", detail=FEIERTAGE[d] + ": kein " + ("Spinning" if S[i]["type"] == "spin" else "Schwimmen") + ".", tag="frei")
+    if frei_notes:
+        note = " · ".join(frei_notes + [note])
     camp = False
     if n == 24:
         S[5] = dict(type="camp", sport="rad", title="Anreise Trainingslager", detail="Keine Rolle B. Frei, oder nach der Anreise 30–60 min ganz locker ausrollen: Rad, Schaltung und Sitzposition prüfen.", tag="locker", tss=20, opt=True)

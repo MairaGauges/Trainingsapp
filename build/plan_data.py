@@ -69,9 +69,21 @@ D_TXT = {
 MO_FREI = "Frei. Ab 8.2. fährst du dreimal pro Woche: Di Rolle C, Do Rolle D (Berg), Sa Rolle B."
 
 
+# 24.12.2026 – 6.1.2027: kein Spinning und kein Schwimmen. Stattdessen Rolle: Di Intervalle (die harte Einheit),
+# Do locker (optional). Fr 1.1. (Neujahr) und So 3.1. (Geburtstag) kein Training.
+HOL_DI = {
+    9: "60 min: 15' einfahren, 4×4' @ 210 W, <b>Pause 4' @ 110 W</b>, Rest Z2. Statt Spinning: die harte Einheit der Woche.",
+    10: "65 min: 15' einfahren, 3×6' @ 200 W, <b>Pause 4' @ 110 W</b>, Rest Z2. Statt Spinning, letzte Einheit vor dem Kursstart.",
+}
+HOL_DO = {
+    9: "45 min ganz locker, Z1–Z2 (100–130 W). Statt Schwimmen, optional. Fr 1.1. ist frei, am Samstag kommt Rolle B.",
+}
+
 DI = {2: "<b>Spinning · FTP-Test</b>: Stufentest, alle 4 min +25 W bis zur Erschöpfung",
       8: "Frei: kein Spinning. Mo 21.12. Intervalle im Gym (siehe links), Do 24.12. 45 min locker im Gym (optional), 25./26.12. frei",
-      9: "Spinning. <b>So 3.1. Geburtstag: frei</b>, Kraft 2 entfällt"}
+      9: "<b>Kein Spinning, Rolle</b>: " + HOL_DI[9] + "<br/><b>Do 31.12. statt Schwimmen</b>: " + HOL_DO[9]
+         + "<br/><b>Fr 1.1. Neujahr und So 3.1. Geburtstag: kein Training</b>, Kraft 2 entfällt",
+      10: "<b>Kein Spinning, Rolle</b>: " + HOL_DI[10] + " Ab Do 7.1. wieder Schwimmen, ab 12.1. Spinning."}
 
 phases = []
 
@@ -87,8 +99,8 @@ phases.append(('Phase 1: Grundlage (2.11. – 13.12.)', [
 phases.append(('Phase 2: Aufbau (14.12. – 24.1.)', [
     (7, '14.12.', 1, '75 min Z2 (115–140 W) durchgehend, ruhig rollen. Optional; am Dienstag ist Spinning.', "90 min Z2 mit 3×5' @ 154 W, <b>Pause 5' @ 120 W</b>", ''),
     (8, '21.12.', 1, "Im Gym statt Rolle B: 70 min, 10' einfahren, 2×10' @ 170 W, <b>Pause 5' @ 120 W</b>, Rest Z2", 'Frei (Weihnachten). Rolle B ist auf Montag gewandert.', 'd'),
-    (9, '28.12.', 1, '70 min Z2 (115–140 W) durchgehend, ruhig rollen. Optional; am Dienstag ist Spinning.', "90 min Z2 mit 3×5' @ 154 W, <b>Pause 5' @ 120 W</b>", ''),
-    (10, '4.1.', 1, '70 min Z2 (115–140 W) durchgehend, ruhig rollen. Optional; am Dienstag ist Spinning.', "90 min: 15' einfahren, 2×15' @ 159 W, <b>Pause 5' @ 120 W</b>, Rest Z2", ''),
+    (9, '28.12.', 1, '70 min Z2 (115–140 W) durchgehend, ruhig rollen. Optional; am Dienstag kommen Intervalle auf der Rolle.', "90 min Z2 mit 3×5' @ 154 W, <b>Pause 5' @ 120 W</b>", ''),
+    (10, '4.1.', 1, '70 min Z2 (115–140 W) durchgehend, ruhig rollen. Optional; am Dienstag kommen Intervalle auf der Rolle.',"90 min: 15' einfahren, 2×15' @ 159 W, <b>Pause 5' @ 120 W</b>, Rest Z2", ''),
     (11, '11.1.', 1, '70 min Z2 (115–140 W) durchgehend, ruhig rollen. Optional; am Dienstag ist Spinning.', "90 min Z2 mit 3×6' @ 157 W, <b>Pause 5' @ 120 W</b>", ''),
     (12, '18.1.', 1, '45 min ganz locker, Z1–Z2 (100–130 W). Optional.', "75 min: 10' einfahren, 2×12' @ 174 W, <b>Pause 5' @ 120 W</b>, Rest Z2", 'd'),
 ]))
