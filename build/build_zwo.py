@@ -189,7 +189,7 @@ B(3, "80 min Z2", "80min_Z2", "80 min Z2, ca. 125 W.", [wu(10), FILL], 80)
 B(4, "60 min, 2x8' @ 170 W", "60min_2x8min_170W", "Entlastungswoche. 10' Einfahren, 2x8' @ 170 W, Pause 5' @ 120 W, Rest Z2.",
   [wu(10)] + reps(2, 480, 170, 300, 120) + [FILL], 60)
 B(5, "90 min Z2", "90min_Z2", "90 min Z2, ca. 125 W.", [wu(10), FILL], 90)
-B(6, "90 min Z2, 4x5' @ 95-100 U/min", "90min_Z2_Kadenz",
+B(6, "90 min Z2, 4x5' @ 135 W, 95-100 U/min", "90min_Z2_Kadenz",
   "10' Einfahren, 20' Z2, 4x5' @ 135 W bei 97 U/min, Pause 5' @ 110 W bei 85 U/min, Rest Z2.",
   [wu(10), z2(20)] + reps(4, 300, 135, 300, 110, 97, 85) + [FILL], 90)
 
